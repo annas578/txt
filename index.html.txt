@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eco Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f7f6;
+      text-align: center;
+      padding: 40px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: green;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: darkgreen;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Eco Tracker 🌍</h1>
+
+    <p>How often do you use a car?</p>
+    <select id="transport">
+      <option value="3">Every day</option>
+      <option value="2">Sometimes</option>
+      <option value="1">Rarely</option>
+    </select>
+
+    <p>Do you recycle?</p>
+    <select id="recycle">
+      <option value="1">Always</option>
+      <option value="2">Sometimes</option>
+      <option value="3">Never</option>
+    </select>
+
+    <p>How often do you use plastic?</p>
+    <select id="plastic">
+      <option value="3">A lot</option>
+      <option value="2">Sometimes</option>
+      <option value="1">Rarely</option>
+    </select>
+
+    <br>
+    <button onclick="calculate()">Calculate Score</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let transport = parseInt(document.getElementById("transport").value);
+      let recycle = parseInt(document.getElementById("recycle").value);
+      let plastic = parseInt(document.getElementById("plastic").value);
+
+      let score = transport + recycle + plastic;
+
+      let message = "";
+
+      if (score <= 4) {
+        message = "🌱 Great! You have a low environmental impact.";
+      } else if (score <= 6) {
+        message = "🌍 Not bad! Try to improve your habits.";
+      } else {
+        message = "⚠️ High impact. Consider reducing plastic and car usage.";
+      }
+
+      document.getElementById("result").innerText = 
+        "Your Eco Score: " + score + " → " + message;
+    }
+  </script>
+
+</body>
+</html>
